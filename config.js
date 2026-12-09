@@ -1,6 +1,5 @@
-// Public client configuration. Never place service-role keys or passwords here.
-// Fill with your Supabase project URL and publishable/anon key after running setup.sql.
+// Public client config; access is controlled by database RLS. No secret keys.
 window.SANCTUARY_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: ""
+  "supabaseUrl": "https://fklbiperamybzvexfjzh.supabase.co",
+  "supabaseAnonKey": "sb_publishable_U7fmnjegxSaQ8UqeRh6LeQ_Uj0PvH73"
 };
