@@ -34,11 +34,10 @@ create table public.site_settings (
 );
 insert into public.site_settings(id,title,subtitle) values(1,'Thánh Vực Tử Nguyệt','Nơi những câu chuyện thức giấc dưới ánh trăng tím.');
 
-create table public.theme_orders (
+create table public.theme_requests (
  id uuid primary key default gen_random_uuid(),
  nickname text not null check (char_length(nickname) between 1 and 80),
  contact text not null check (char_length(contact) between 1 and 160),
- package text not null check (package in ('Basic','Advanced','Premium')),
  device text not null check (device in ('Android','iOS','Android & iOS','Máy tính')),
  concept text not null check (char_length(concept) between 1 and 180),
  details text not null check (char_length(details) between 1 and 2500),
@@ -58,16 +57,16 @@ create table public.feedback (
 );
 alter table public.characters enable row level security;
 alter table public.site_settings enable row level security;
-alter table public.theme_orders enable row level security;
+alter table public.theme_requests enable row level security;
 alter table public.feedback enable row level security;
 
-revoke all on public.characters, public.site_settings, public.theme_orders, public.feedback from anon, authenticated;
+revoke all on public.characters, public.site_settings, public.theme_requests, public.feedback from anon, authenticated;
 grant select on public.characters,public.site_settings,public.feedback to anon,authenticated;
 grant insert,update,delete on public.characters to authenticated;
 grant update(title,subtitle,background_url,logo_url,accent) on public.site_settings to authenticated;
-grant insert(nickname,contact,package,device,concept,details,reference_url) on public.theme_orders to anon,authenticated;
-grant select,delete on public.theme_orders to authenticated;
-grant update(status) on public.theme_orders to authenticated;
+grant insert(nickname,contact,device,concept,details,reference_url) on public.theme_requests to anon,authenticated;
+grant select,delete on public.theme_requests to authenticated;
+grant update(status) on public.theme_requests to authenticated;
 grant insert(nickname,rating,body,image_url) on public.feedback to anon,authenticated;
 grant update(approved,reply),delete on public.feedback to authenticated;
 
@@ -76,10 +75,10 @@ create policy "Admin manage characters" on public.characters for all to authenti
 create policy "Public site settings" on public.site_settings for select to anon,authenticated using(true);
 create policy "Admin update settings" on public.site_settings for update to authenticated using ((select public.sanctuary_is_admin())) with check ((select public.sanctuary_is_admin()));
 
-create policy "Submit theme order" on public.theme_orders for insert to anon,authenticated with check(status='Mới');
-create policy "Admin read orders" on public.theme_orders for select to authenticated using ((select public.sanctuary_is_admin()));
-create policy "Admin update orders" on public.theme_orders for update to authenticated using ((select public.sanctuary_is_admin())) with check ((select public.sanctuary_is_admin()));
-create policy "Admin delete orders" on public.theme_orders for delete to authenticated using ((select public.sanctuary_is_admin()));
+create policy "Submit theme request" on public.theme_requests for insert to anon,authenticated with check(status='Mới');
+create policy "Admin read requests" on public.theme_requests for select to authenticated using ((select public.sanctuary_is_admin()));
+create policy "Admin update requests" on public.theme_requests for update to authenticated using ((select public.sanctuary_is_admin())) with check ((select public.sanctuary_is_admin()));
+create policy "Admin delete requests" on public.theme_requests for delete to authenticated using ((select public.sanctuary_is_admin()));
 
 create policy "Submit feedback" on public.feedback for insert to anon,authenticated with check(approved=false and reply='');
 create policy "Public approved feedback" on public.feedback for select to anon,authenticated using(approved=true);
