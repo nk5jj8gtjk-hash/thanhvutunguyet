@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100b1c">
+<meta name="description" content="Thánh Vực Tử Nguyệt — kho nhân vật AI, custom theme Google AI Studio và feedback.">
+<title>Thánh Vực Tử Nguyệt • Kinz</title>
+<link rel="stylesheet" href="styles.css">
+<script src="config.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="moon"></div><div class="stars"></div></div>
+<header class="header">
+<a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">☾</span><span><strong id="brand-name">Thánh Vực Tử Nguyệt</strong><small>THE PURPLE MOON SANCTUARY</small></span></a>
+<button id="nav-toggle" class="icon-btn mobile-nav" aria-label="Mở menu" aria-expanded="false">☰</button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="#home" data-nav="home">Trang chủ</a><a href="#chars" data-nav="chars">Kho Char</a><a href="#themes" data-nav="themes">Đặt Theme</a><a href="#feedback" data-nav="feedback">Feedback</a><a class="admin-link" href="#admin" data-nav="admin">Quản trị</a></nav>
+</header>
+<main id="main">
+<section id="home" class="page">
+<div class="hero">
+<div class="sigil" aria-hidden="true">✧ &nbsp; ☾ &nbsp; ✧</div>
+<div class="eyebrow">WELCOME TO THE SANCTUARY</div>
+<h1>Thánh Vực<br><span>Tử Nguyệt</span></h1>
+<p id="hero-subtitle">Nơi những câu chuyện thức giấc dưới ánh trăng tím.</p>
+<div class="hero-actions"><a class="btn primary" href="#chars">Khám phá nhân vật <span>↗</span></a><a class="btn ghost" href="#themes">Đặt theme riêng</a></div>
+<div class="ornament" aria-hidden="true">━━━ ✧ ━━━</div>
+</div>
+<div class="section-heading"><div class="eyebrow">THE SANCTUARY</div><h2>Bước vào thánh vực</h2><p>Chọn cánh cửa dẫn đến thế giới của bạn.</p></div>
+<div class="portal-grid">
+<a class="portal" href="#chars"><span class="portal-icon">✦</span><span class="eyebrow">01 / CHARACTERS</span><h3>Kho nhân vật AI</h3><p>Khám phá cốt truyện, nhân vật và những thế giới nhập vai.</p><span class="portal-arrow">Khám phá →</span></a>
+<a class="portal" href="#themes"><span class="portal-icon">☽</span><span class="eyebrow">02 / CUSTOM THEME</span><h3>Xưởng Theme</h3><p>Giao diện Google AI Studio theo phong cách của riêng bạn.</p><span class="portal-arrow">Đặt theme →</span></a>
+<a class="portal" href="#feedback"><span class="portal-icon">♡</span><span class="eyebrow">03 / FEEDBACK</span><h3>Hồi âm thánh vực</h3><p>Để lại đánh giá và những lời nhắn dành cho Kinz.</p><span class="portal-arrow">Gửi hồi âm →</span></a>
+</div>
+</section>
+<section id="chars" class="page" hidden>
+<div class="section-heading"><div class="eyebrow">01 / CHARACTER ARCHIVE</div><h2>Kho nhân vật AI</h2><p>Chọn một câu chuyện để bắt đầu hành trình của riêng bạn.</p></div>
+<div class="toolbar"><label class="sr-only" for="search">Tìm kiếm nhân vật</label><input id="search" type="search" placeholder="⌕ Tìm tên, thể loại, cốt truyện…"><label class="sr-only" for="genre">Lọc thể loại</label><select id="genre"><option value="">Tất cả thể loại</option></select></div>
+<p id="char-count" class="small muted" aria-live="polite"></p>
+<div id="char-grid" class="char-grid"></div>
+</section>
+<section id="themes" class="page" hidden>
+<div class="section-heading"><div class="eyebrow">02 / CUSTOM THEME STUDIO</div><h2>Xưởng Theme</h2><p>Thiết kế giao diện Google AI Studio dành riêng cho bạn.</p></div>
+<div class="price-grid" id="prices"></div>
+<aside class="panel service-note"><strong>Quy trình đặt theme</strong><p>Gửi yêu cầu → xem video mẫu → thanh toán → bàn giao mã nguồn. Bảo hành 1 tháng. Hỗ trợ Android và iOS.</p></aside>
+<div class="panel form-panel" id="order-panel"><div class="eyebrow">YOUR COMMISSION</div><h3>Phiếu đặt Theme</h3><p class="muted" id="order-mode"></p>
+<form id="order-form">
+<div class="fields"><label>Tên / biệt danh<input name="nickname" maxlength="80" required placeholder="Tên của bạn"></label><label>Liên hệ riêng<input name="contact" maxlength="160" required placeholder="Facebook, Discord…"></label><label>Gói dịch vụ<select name="package" required><option value="Basic">Basic — 10.000đ</option><option value="Advanced">Advanced — 30.000đ</option><option value="Premium">Premium — 50.000đ</option></select></label><label>Thiết bị<select name="device" required><option>Android</option><option>iOS</option><option>Android & iOS</option><option>Máy tính</option></select></label><label class="wide">Chủ đề / màu chủ đạo<input name="concept" maxlength="180" required placeholder="Ví dụ: trăng tím, đen bạc"></label><label class="wide">Chi tiết yêu cầu<textarea name="details" rows="5" maxlength="2500" required placeholder="Font, hiệu ứng, avatar, menu…"></textarea></label><label class="wide">Link ảnh tham khảo (không bắt buộc)<input name="reference_url" type="url" maxlength="1000" placeholder="https://…"></label></div>
+<p class="small muted">Thông tin liên hệ chỉ dành cho quản trị viên khi gửi trực tuyến. Không nhập mật khẩu hoặc thông tin thanh toán.</p><button class="btn primary" id="order-submit" type="submit">Tạo phiếu đặt theme</button><p class="form-status" id="order-status" role="status"></p>
+</form></div>
+</section>
+<section id="feedback" class="page" hidden>
+<div class="section-heading"><div class="eyebrow">03 / MOON ECHOES</div><h2>Hồi âm thánh vực</h2><p>Mọi lời góp ý đều giúp thánh vực hoàn thiện hơn.</p></div>
+<div class="feedback-layout">
+<div><div id="feedback-summary" class="panel rating-summary"></div><div id="reviews" class="review-list"></div></div>
+<div class="panel form-panel"><div class="eyebrow">LEAVE A MESSAGE</div><h3>Viết feedback</h3><p class="muted" id="feedback-mode"></p><form id="feedback-form"><label>Tên hiển thị<input name="nickname" maxlength="80" required placeholder="Tên hoặc biệt danh"></label><fieldset class="rating-field"><legend>Đánh giá</legend><div class="rating-options"><label><input type="radio" name="rating" value="1" required> 1 ★</label><label><input type="radio" name="rating" value="2"> 2 ★</label><label><input type="radio" name="rating" value="3"> 3 ★</label><label><input type="radio" name="rating" value="4"> 4 ★</label><label><input type="radio" name="rating" value="5" checked> 5 ★</label></div></fieldset><label>Nhận xét<textarea name="body" rows="5" maxlength="1500" required placeholder="Chia sẻ trải nghiệm của bạn…"></textarea></label><label>Link ảnh (không bắt buộc)<input name="image_url" type="url" maxlength="1000" placeholder="https://…"></label><p class="small muted">Feedback đã được duyệt có thể hiển thị công khai. Không gửi thông tin riêng tư.</p><button class="btn primary" id="feedback-submit" type="submit">Tạo feedback</button><p class="form-status" id="feedback-status" role="status"></p></form></div>
+</div>
+</section>
+<section id="admin" class="page" hidden>
+<div class="section-heading"><div class="eyebrow">PRIVATE SANCTUARY</div><h2>Quản trị thánh vực</h2><p>Quản lý Char, đơn theme, phản hồi và giao diện.</p></div>
+<div id="admin-notice" class="panel notice"></div>
+<div id="login-panel" class="panel form-panel" hidden><h3>Đăng nhập quản trị</h3><form id="login-form"><label>Email<input name="email" type="email" required autocomplete="username"></label><label>Mật khẩu<input name="password" type="password" required autocomplete="current-password"></label><button class="btn primary">Đăng nhập</button><p id="login-status" class="form-status" role="status"></p></form></div>
+<div id="admin-tools" hidden>
+<div class="admin-bar"><div class="pill" id="admin-mode"></div><button class="btn ghost" id="export-data" type="button">Xuất dữ liệu Char</button><button class="btn ghost" id="logout" type="button" hidden>Đăng xuất</button></div>
+<div class="admin-grid">
+<div class="panel form-panel"><h3 id="char-form-title">Đăng nhân vật mới</h3><form id="char-form"><input name="id" type="hidden"><label>Tên Char<input name="name" maxlength="100" required></label><label>Thể loại / tag (cách nhau bằng dấu phẩy)<input name="tags" maxlength="240" required placeholder="BL, cổ trang, huyền huyễn"></label><label>Ảnh nhân vật (URL HTTPS)<input name="image_url" type="url" maxlength="1000" placeholder="https://…"></label><label>Cốt truyện<textarea name="story" rows="7" maxlength="20000" required></textarea></label><label>Link role (URL HTTPS)<input name="role_url" type="url" maxlength="1000" required placeholder="https://…"></label><div class="button-row"><button class="btn primary" type="submit">Lưu nhân vật</button><button class="btn ghost" type="button" id="cancel-edit">Đặt lại</button></div><p class="form-status" id="char-status" role="status"></p></form><div id="admin-chars" class="admin-list"></div></div>
+<div class="panel form-panel"><h3>Giao diện website</h3><form id="settings-form"><label>Tên hiển thị<input name="title" maxlength="100" required></label><label>Giới thiệu trang chủ<textarea name="subtitle" rows="3" maxlength="300"></textarea></label><label>Ảnh nền (URL HTTPS)<input name="background_url" type="url" maxlength="1000" placeholder="https://…"></label><label>Logo (URL HTTPS)<input name="logo_url" type="url" maxlength="1000" placeholder="https://…"></label><label>Màu nhấn<input name="accent" type="color" value="#aa8aff"></label><button class="btn primary" type="submit">Lưu giao diện</button><p class="form-status" id="settings-status" role="status"></p></form></div>
+</div>
+<div id="online-admin" hidden><div class="panel"><div class="button-row"><h3>Đơn đặt theme</h3><button type="button" class="btn ghost" id="reload-admin">Tải lại</button></div><div id="admin-orders" class="admin-list"></div></div><div class="panel"><h3>Feedback chờ duyệt / đã duyệt</h3><div id="admin-reviews" class="admin-list"></div></div></div>
+</div>
+</section>
+</main>
+<footer><div class="footer-moon" aria-hidden="true">☾</div><strong>THÁNH VỰC TỬ NGUYỆT</strong><p>Made for dreamers · Kinz</p><span id="connection-state" class="small muted">Đang tải…</span><a href="#admin">Quản trị</a></footer>
+<dialog id="char-dialog"><div class="dialog-inner"><button type="button" id="close-char" class="icon-btn" aria-label="Đóng">×</button><div id="char-detail"></div></div></dialog>
+<dialog id="draft-dialog"><div class="dialog-inner"><button type="button" id="close-draft" class="icon-btn" aria-label="Đóng">×</button><h3>Phiếu của bạn</h3><p class="muted">Chưa gửi trực tuyến. Sao chép nội dung và gửi cho Kinz qua kênh liên hệ riêng.</p><textarea id="draft-text" rows="12" readonly></textarea><button id="copy-draft" class="btn primary" type="button">Sao chép nội dung</button><p class="form-status" id="copy-status" role="status"></p></div></dialog>
+<noscript>Vui lòng bật JavaScript để sử dụng Thánh Vực Tử Nguyệt.</noscript>
+</body>
+</html>
